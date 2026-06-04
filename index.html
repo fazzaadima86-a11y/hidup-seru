@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌱 Hidup Seru — Tips & Trik Kehidupan</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --kuning: #FFD93D;
+    --hijau: #6BCB77;
+    --merah: #FF6B6B;
+    --biru: #4D96FF;
+    --ungu: #C77DFF;
+    --putih: #FFFDF7;
+    --gelap: #1a1a2e;
+    --abu: #f0ede6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--putih);
+    color: var(--gelap);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--gelap);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: float 6s ease-in-out infinite;
+  }
+  .blob-1 { width:350px; height:350px; background:var(--kuning); top:-80px; left:-80px; animation-delay:0s; }
+  .blob-2 { width:250px; height:250px; background:var(--merah); bottom:-60px; right:-60px; animation-delay:2s; }
+  .blob-3 { width:180px; height:180px; background:var(--biru); top:50%; left:60%; animation-delay:4s; }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-emoji {
+    font-size: 80px;
+    animation: bounce 1.5s ease-in-out infinite;
+    display: block; margin-bottom: 16px;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .hero h1 {
+    font-family: 'Lilita One', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--kuning);
+    line-height: 1.1;
+    text-shadow: 4px 4px 0 rgba(255,217,61,0.2);
+  }
+
+  .hero p {
+    color: #ccc;
+    font-size: 1.2rem;
+    max-width: 520px;
+    margin: 16px auto 36px;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+
+  .scroll-btn {
+    background: var(--kuning);
+    color: var(--gelap);
+    border: none;
+    padding: 14px 36px;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #b8960a;
+    transform: translateY(0);
+    transition: all 0.15s;
+  }
+  .scroll-btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #b8960a; }
+  .scroll-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #b8960a; }
+
+  /* ===== NAV DOTS ===== */
+  .section-label {
+    text-align: center;
+    padding: 60px 20px 10px;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 2rem;
+  }
+
+  /* ===== CARDS GRID ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 24px 60px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 0 #ddd;
+    border: 2.5px solid var(--gelap);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 10px 0 #ddd; }
+
+  .card-icon { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+  .card h3 { font-family: 'Lilita One', sans-serif; font-size: 1.25rem; margin-bottom: 8px; }
+  .card p { font-size: 0.95rem; line-height: 1.7; color: #444; }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-top: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .c-kuning { border-color: var(--kuning); } .c-kuning .tag { background: var(--kuning); color: var(--gelap); }
+  .c-hijau  { border-color: var(--hijau); }  .c-hijau .tag  { background: var(--hijau); color: white; }
+  .c-merah  { border-color: var(--merah); }  .c-merah .tag  { background: var(--merah); color: white; }
+  .c-biru   { border-color: var(--biru); }   .c-biru .tag   { background: var(--biru); color: white; }
+  .c-ungu   { border-color: var(--ungu); }   .c-ungu .tag   { background: var(--ungu); color: white; }
+
+  /* ===== MOOD TRACKER ===== */
+  .mood-section {
+    background: var(--gelap);
+    padding: 60px 20px;
+    text-align: center;
+  }
+  .mood-section h2 {
+    font-family: 'Lilita One', sans-serif;
+    font-size: 2.2rem;
+    color: var(--kuning);
+    margin-bottom: 10px;
+  }
+  .mood-section p { color: #aaa; margin-bottom: 30px; font-size: 1rem; }
+
+  .mood-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .mood-btn {
+    font-size: 2.2rem;
+    background: #2a2a40;
+    border: 2px solid #444;
+    border-radius: 16px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mood-btn:hover, .mood-btn.active { background: var(--kuning); border-color: var(--kuning); transform: scale(1.15); }
+
+  .mood-result {
+    background: #2a2a40;
+    border-radius: 16px;
+    padding: 20px 30px;
+    color: white;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 70px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+    transition: all 0.3s;
+    border: 2px solid #444;
+  }
+
+  /* ===== WATER TRACKER ===== */
+  .water-section {
+    background: #e8f4ff;
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 3px solid var(--gelap);
+    border-bottom: 3px solid var(--gelap);
+  }
+  .water-section h2 {
+    font-family: 'Lilita One', sans-serif;
+    font-size: 2.2rem; margin-bottom: 8px;
+  }
+  .water-section > p { color: #555; margin-bottom: 30px; }
+
+  .glasses-grid {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    max-width: 500px; margin: 0 auto 24px;
+  }
+  .glass {
+    font-size: 2.5rem; cursor: pointer;
+    transition: transform 0.2s;
+    filter: grayscale(1) opacity(0.4);
+    user-select: none;
+  }
+  .glass.filled { filter: none; animation: pop 0.3s ease; }
+  @keyframes pop { 0%{transform:scale(0.8)} 60%{transform:scale(1.3)} 100%{transform:scale(1)} }
+
+  .water-info { font-size: 1.1rem; font-weight: 700; color: var(--biru); }
+
+  /* ===== QUOTES ===== */
+  .quote-section {
+    padding: 60px 20px;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .quote-section h2 {
+    font-family: 'Lilita One', sans-serif;
+    font-size: 2.2rem; margin-bottom: 30px;
+  }
+  .quote-box {
+    background: var(--gelap);
+    color: white;
+    border-radius: 24px;
+    padding: 36px 40px;
+    position: relative;
+    margin-bottom: 20px;
+    border: 3px solid var(--gelap);
+    transition: opacity 0.3s;
+  }
+  .quote-box::before {
+    content: '"';
+    font-size: 5rem;
+    color: var(--kuning);
+    font-family: 'Lilita One', sans-serif;
+    position: absolute; top: -10px; left: 20px;
+    line-height: 1;
+  }
+  .quote-text { font-size: 1.15rem; line-height: 1.8; font-weight: 600; margin-bottom: 16px; }
+  .quote-author { color: var(--kuning); font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+
+  .quote-btn {
+    background: var(--gelap);
+    color: white;
+    border: 3px solid var(--gelap);
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quote-btn:hover { background: var(--kuning); color: var(--gelap); }
+
+  /* ===== CHECKLIST ===== */
+  .checklist-section {
+    background: #fff5f0;
+    border-top: 3px solid var(--gelap);
+    border-bottom: 3px solid var(--gelap);
+    padding: 60px 20px;
+    text-align: center;
+  }
+  .checklist-section h2 {
+    font-family: 'Lilita One', sans-serif;
+    font-size: 2.2rem; margin-bottom: 8px;
+  }
+  .checklist-section > p { color: #666; margin-bottom: 30px; }
+
+  .checklist {
+    max-width: 520px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 12px;
+    text-align: left;
+  }
+  .check-item {
+    display: flex; align-items: center; gap: 14px;
+    background: white;
+    border: 2.5px solid var(--gelap);
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .check-item:hover { transform: translateX(4px); }
+  .check-item.done { background: var(--hijau); border-color: var(--hijau); }
+  .check-item.done span:last-child { text-decoration: line-through; opacity: 0.7; }
+  .check-icon { font-size: 1.4rem; }
+  .check-item span:last-child { font-size: 0.95rem; font-weight: 700; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--gelap);
+    color: #aaa;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.9rem;
+  }
+  footer span { color: var(--kuning); font-weight: 800; }
+
+  /* ===== SCROLL ANIMATION ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <span class="hero-emoji">🌱</span>
+  <h1>Hidup Seru<br>Mulai dari Sini</h1>
+  <p>Tips kesehatan, kebiasaan baik, dan semangat harian — semuanya ringkas, nyata, dan bisa langsung dipraktikkin.</p>
+  <button class="scroll-btn" onclick="document.querySelector('.tips-section').scrollIntoView({behavior:'smooth'})">
+    Yuk Mulai! 🚀
+  </button>
+</section>
+
+<!-- TIPS CARDS -->
+<div class="tips-section">
+  <div class="section-label reveal">💡 Tips Kehidupan</div>
+  <div class="grid">
+    <div class="card c-kuning reveal">
+      <span class="card-icon">😴</span>
+      <h3>Tidur itu Bukan Buang Waktu</h3>
+      <p>Tidur 7–8 jam sehari bikin otak lebih tajam, mood lebih stabil, dan badan lebih kuat. Begadang mulu? Produktivitas kamu lama-lama kandas.</p>
+      <span class="tag">Kesehatan</span>
+    </div>
+    <div class="card c-biru reveal" style="transition-delay:0.1s">
+      <span class="card-icon">📵</span>
+      <h3>Coba Lepas HP 30 Menit</h3>
+      <p>Sebelum tidur, taruh HP di luar jangkauan. Cahaya biru layar ganggu melatonin kamu — hormon yang bikin ngantuk. Tidur jadi lebih nyenyak!</p>
+      <span class="tag">Kebiasaan</span>
+    </div>
+    <div class="card c-hijau reveal" style="transition-delay:0.2s">
+      <span class="card-icon">🥗</span>
+      <h3>Isi Separuh Piring dengan Sayur</h3>
+      <p>Gak perlu diet ekstrem. Cukup isi setengah piring kamu dengan sayur atau buah. Sisa setengahnya buat nasi + lauk. Simpel, tapi efeknya besar.</p>
+      <span class="tag">Gizi</span>
+    </div>
+    <div class="card c-merah reveal" style="transition-delay:0.1s">
+      <span class="card-icon">🚶</span>
+      <h3>Jalan Kaki 10 Menit Setelah Makan</h3>
+      <p>Bukan soal kalori. Jalan santai setelah makan bantu gula darah lebih stabil dan pencernaan lebih lancar. Gak perlu gym!</p>
+      <span class="tag">Olahraga</span>
+    </div>
+    <div class="card c-ungu reveal" style="transition-delay:0.2s">
+      <span class="card-icon">🧘</span>
+      <h3>Napas Dalam = Reset Gratis</h3>
+      <p>Kalau lagi stres atau overthinking, coba napas dalam 4-7-8: hirup 4 detik, tahan 7 detik, buang 8 detik. Sistem saraf kamu langsung lebih kalem.</p>
+      <span class="tag">Mental</span>
+    </div>
+    <div class="card c-kuning reveal" style="transition-delay:0.3s">
+      <span class="card-icon">📝</span>
+      <h3>Tulis 3 Hal yang Kamu Syukuri</h3>
+      <p>Setiap malam, tulis 3 hal kecil yang terjadi hari ini. Ini bukan klise — riset buktiin rutinitas ini meningkatkan kebahagiaan secara signifikan.</p>
+      <span class="tag">Mental</span>
+    </div>
+  </div>
+</div>
+
+<!-- MOOD TRACKER -->
+<section class="mood-section">
+  <h2 class="reveal">😄 Mood Kamu Hari Ini?</h2>
+  <p class="reveal">Pilih yang paling cocok, dapat tip gratis!</p>
+  <div class="mood-btns reveal">
+    <button class="mood-btn" onclick="setMood(this,'😴','Badan kamu minta istirahat. Coba tidur 20 menit siang ini — power nap bisa recover energi lebih efektif dari kopi! ☕')">😴</button>
+    <button class="mood-btn" onclick="setMood(this,'😞','Lagi down? Wajar banget. Coba keluar sebentar, hirup udara segar, atau telpon orang yang kamu suka. Kamu gak harus baik-baik aja sendirian. 💛')">😞</button>
+    <button class="mood-btn" onclick="setMood(this,'😐','Hari biasa-biasa aja. Bagus! Hari biasa adalah dasar dari semua hal luar biasa. Coba lakuin 1 hal kecil yang kamu suka hari ini. 🎯')">😐</button>
+    <button class="mood-btn" onclick="setMood(this,'😊','Mood bagus nih! Manfaatin buat ngerjain hal yang paling kamu tunda. Energi positif ini sayang kalau cuma buat scroll TikTok. 🔥')">😊</button>
+    <button class="mood-btn" onclick="setMood(this,'🤩','GASSS! Kamu lagi di puncak! Ini saat terbaik buat mulai proyek baru atau ngobrol sama orang yang udah lama kamu skip. 🚀')">🤩</button>
+  </div>
+  <div class="mood-result reveal" id="moodResult">← Pilih emoji di atas dulu!</div>
+</section>
+
+<!-- WATER TRACKER -->
+<section class="water-section">
+  <h2 class="reveal">💧 Sudah Minum Berapa Gelas?</h2>
+  <p class="reveal">Target harian: 8 gelas (±2 liter). Klik gelas untuk tandai!</p>
+  <div class="glasses-grid reveal" id="glassGrid"></div>
+  <div class="water-info reveal" id="waterInfo">0 / 8 gelas — yuk mulai minum!</div>
+</section>
+
+<!-- QUOTES -->
+<section class="quote-section">
+  <h2 class="reveal">✨ Kata-Kata yang Pas</h2>
+  <div class="quote-box reveal" id="quoteBox">
+    <p class="quote-text" id="quoteText">Kamu gak harus luar biasa setiap hari. Cukup sedikit lebih baik dari kemarin.</p>
+    <p class="quote-author" id="quoteAuthor">— Hidup Seru</p>
+  </div>
+  <button class="quote-btn reveal" onclick="nextQuote()">Quote Berikutnya 🎲</button>
+</section>
+
+<!-- MORNING CHECKLIST -->
+<section class="checklist-section">
+  <h2 class="reveal">☀️ Rutinitas Pagi Sehat</h2>
+  <p class="reveal">Klik untuk tandai yang sudah kamu lakukan hari ini!</p>
+  <div class="checklist reveal" id="checkList"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Dibuat dengan <span>💛</span> untuk kamu yang mau hidup lebih baik hari ini.</p>
+  <p style="margin-top:8px; font-size:0.8rem;">Gak ada yang sempurna. Yang penting mulai. ✨</p>
+</footer>
+
+<script>
+// ===== MOOD =====
+function setMood(btn, emoji, text) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const el = document.getElementById('moodResult');
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.textContent = emoji + ' ' + text;
+    el.style.opacity = 1;
+  }, 200);
+}
+
+// ===== WATER =====
+let waterCount = 0;
+const glassGrid = document.getElementById('glassGrid');
+const waterInfo = document.getElementById('waterInfo');
+for (let i = 0; i < 8; i++) {
+  const g = document.createElement('div');
+  g.className = 'glass';
+  g.textContent = '🥤';
+  g.dataset.index = i;
+  g.onclick = () => toggleGlass(i, g);
+  glassGrid.appendChild(g);
+}
+function toggleGlass(index, el) {
+  el.classList.toggle('filled');
+  waterCount = document.querySelectorAll('.glass.filled').length;
+  const msgs = ['0 / 8 gelas — yuk mulai minum!','1 / 8 — langkah pertama!','2 / 8 — terus ya! 💪','3 / 8 — sudah 37.5% tercapai!','4 / 8 — setengah jalan! 🎉','5 / 8 — hampir sampai!','6 / 8 — bentar lagi! 🏃','7 / 8 — satu lagi!','8 / 8 — SELESAI! Kamu keren banget! 🏆'];
+  waterInfo.textContent = msgs[waterCount];
+}
+
+// ===== QUOTES =====
+const quotes = [
+  { text: 'Kamu gak harus luar biasa setiap hari. Cukup sedikit lebih baik dari kemarin.', author: '— Hidup Seru' },
+  { text: 'Tubuh yang sehat bukan hasil instan. Tapi satu kebiasaan kecil yang dilakukan konsisten.', author: '— Hidup Seru' },
+  { text: 'Istirahat itu bukan kelemahan. Istirahat adalah bagian dari perjalanan.', author: '— Hidup Seru' },
+  { text: 'Jangan bandingkan hidupmu dengan orang lain. Kamu gak tau perjuangan yang mereka sembunyikan.', author: '— Hidup Seru' },
+  { text: 'Mulai dari hal terkecil yang bisa kamu lakukan sekarang. Besok kamu akan berterima kasih.', author: '— Hidup Seru' },
+  { text: 'Air putih, tidur cukup, napas dalam. Tiga hal gratis yang sering kita lupa.', author: '— Hidup Seru' },
+  { text: 'Stres itu normal. Tapi tinggal di sana terus-menerus bukan pilihan terbaik untukmu.', author: '— Hidup Seru' },
+];
+let qIndex = 0;
+function nextQuote() {
+  qIndex = (qIndex + 1) % quotes.length;
+  const box = document.getElementById('quoteBox');
+  box.style.opacity = 0;
+  setTimeout(() => {
+    document.getElementById('quoteText').textContent = quotes[qIndex].text;
+    document.getElementById('quoteAuthor').textContent = quotes[qIndex].author;
+    box.style.opacity = 1;
+  }, 250);
+}
+
+// ===== CHECKLIST =====
+const checks = [
+  { icon: '💧', text: 'Minum segelas air begitu bangun tidur' },
+  { icon: '🌞', text: 'Kena sinar matahari minimal 10 menit' },
+  { icon: '🍳', text: 'Sarapan — jangan skip!' },
+  { icon: '🧘', text: 'Napas dalam atau stretching 5 menit' },
+  { icon: '📵', text: 'Gak langsung buka HP begitu melek' },
+  { icon: '✍️', text: 'Tulis 1 hal yang ingin dicapai hari ini' },
+];
+const cl = document.getElementById('checkList');
+checks.forEach((c, i) => {
+  const div = document.createElement('div');
+  div.className = 'check-item';
+  div.innerHTML = `<span class="check-icon">${c.icon}</span><span>${c.text}</span>`;
+  div.onclick = () => div.classList.toggle('done');
+  cl.appendChild(div);
+});
+
+// ===== REVEAL ON SCROLL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
